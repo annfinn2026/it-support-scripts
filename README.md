@@ -53,6 +53,7 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 | Script | Formål |
 | :--- | :--- |
 | [`ssh_fleet_status.sh`](bash/ssh_fleet_status.sh) | Parallelt live-dashboard der tjekker SSH-tilgængelighed og oppetid på tværs af en hel serverflåde på ~1,5 sek. |
+| [`ssh_security_audit.sh`](bash/ssh_security_audit.sh) | Read-only SSH Best Practice sikkerhedsaudit (tjekker `~/.ssh`-rettigheder, nøgletyper, `sshd -T`, Fail2Ban & firewall med samlet PASS/WARN/FAIL-score) |
 | [`silverblue_stack_update.sh`](bash/silverblue_stack_update.sh) | Samlet opdateringsscript til Fedora Silverblue (`rpm-ostree`), Flatpak-apps og Toolbox-containere (virker både på værten og inde fra containere) |
 | [`system_health_check.sh`](bash/system_health_check.sh) | Hurtigt sundhedstjek af Linux-servere: RAM, diskplads, ZFS pool-status, Docker-containere og netværksforbindelse |
 | [`esphome_ha_backup.sh`](bash/esphome_ha_backup.sh) | Komprimeret `.tar.gz`-backup af Home Assistant & ESPHome-konfigurationer med automatisk retention-rotation |
@@ -65,6 +66,7 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 | Fil | Formål |
 | :--- | :--- |
 | [`docs/linux_sysadmin_cheatsheet.md`](docs/linux_sysadmin_cheatsheet.md) | Komplet CLI-opslagsværk til Proxmox VE 8, Docker/Compose, Systemd/Timers, Fedora Silverblue/Toolbox, Borg Backup og YubiKey/SSH — klar til søgning med `cheatsheet_cli.py` |
+| [`security/ssh_best_practices.md`](security/ssh_best_practices.md) | Komplet SSH Best Practice guide: nøgleadskillelse pr. enhed (`ed25519`/`ed25519-sk`), `ProxyJump` vs. Agent Forwarding, `sshd_config.d`-hærdning, SSH-tunneler, Windows OpenSSH & fejlfinding |
 | [`security/yubikey_fido2_ssh_hardening.md`](security/yubikey_fido2_ssh_hardening.md) | Zero-Trust praksisguide: FIDO2 Resident SSH-nøgler (`ed25519-sk`), OpenSSH-hærdning, Fail2Ban, OPNsense WAN/Tailscale *Least Privilege* og 3-2-1 backup |
 | [`opnsense/opnsense_ha_tailscale_doh_setup.md`](opnsense/opnsense_ha_tailscale_doh_setup.md) | Teknisk dokumentation for OPNsense DoH/DoT krypteret DNS, Tailscale Subnet Router & Exit Node, ESPHome Noise API Encryption og Borg Backup CLI |
 | [`docker/docker-compose.homelab.yml`](docker/docker-compose.homelab.yml) | Eksempel på containeriseret homelab-stack (Samba fildeling via miljøvariabler + WireGuard VPN) |
@@ -93,6 +95,9 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 ```bash
 # Parallelt server-dashboard via SSH
 ./bash/ssh_fleet_status.sh host1 host2 host3
+
+# Kør read-only SSH Best Practice sikkerhedsaudit
+sudo ./bash/ssh_security_audit.sh
 
 # Tjek Ventoy USB & Linux ISO-images (dry-run)
 python3 ./python/ventoy_usb_updater.py --check
