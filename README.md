@@ -25,6 +25,7 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 | [`Intune_Autopilot_HardwareHash.ps1`](powershell/Intune_Autopilot_HardwareHash.ps1) | Eksporterer Windows Autopilot Hardware Hash (Intune-klar CSV + valgfrit Group Tag) og validerer TPM 2.0, Secure Boot og BitLocker |
 | [`AD_Account_Lockout_Troubleshooter.ps1`](powershell/AD_Account_Lockout_Troubleshooter.ps1) | Undersøger låste/udløbne AD-konti, slår lockout-kilde op på PDC Emulator (**Event ID 4740**) og kan låse kontoen op (`-Unlock`) |
 | [`M365_Teams_Outlook_CacheReset.ps1`](powershell/M365_Teams_Outlook_CacheReset.ps1) | Sikker cache-nulstilling for New/Classic Teams, Outlook (`RoamCache`/WebView) og OneDrive (`/reset`) med `-WhatIf`-understøttelse |
+| [`Windows_EventLog_Analyzer.ps1`](powershell/Windows_EventLog_Analyzer.ps1) | Dedikeret Windows Event Log-analyzer (lokalt & remote) med filtrering på Log/Level/Event ID/Provider/søgeord, top-10 fejlkilder, automatiske support-tips til kendte Event IDs samt CSV- & HTML-rapporteksport |
 | [`Windows_Disk_EventLog_Triage.ps1`](powershell/Windows_Disk_EventLog_Triage.ps1) | Hurtig klient-triage: oppetid, pending reboot, diskplads, fysisk disk-sundhed, BSOD Minidumps og kritiske System/Application Event Logs m. rapporteksport |
 | [`Domain_Entra_Health_Check.ps1`](powershell/Domain_Entra_Health_Check.ps1) | Tjekker Hybrid Entra ID (Azure AD) & Active Directory domæne-status, SSO og Primary Refresh Tokens (PRT) |
 | [`DNS_Troubleshooter.ps1`](powershell/DNS_Troubleshooter.ps1) | Dedikeret DNS-fejlsøgning: svartider, navneopløsning, DNS/NetBIOS flush og port 53-test |
@@ -81,6 +82,9 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 
 # Sikker Teams/Outlook cache-nulstilling (test først med -WhatIf)
 .\powershell\M365_Teams_Outlook_CacheReset.ps1 -Target Teams -WhatIf
+
+# Windows Event Log analyse & HTML/CSV-eksport (lokalt eller remote)
+.\powershell\Windows_EventLog_Analyzer.ps1 -LogName System,Application -HoursBack 48 -ExportHtml -ExportCsv
 
 # Windows klient-triage (Disk, BSOD & kritiske Event Logs)
 .\powershell\Windows_Disk_EventLog_Triage.ps1 -HoursBack 48 -ExportReport
