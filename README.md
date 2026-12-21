@@ -42,6 +42,7 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 | :--- | :--- |
 | [`ventoy_usb_updater.py`](python/ventoy_usb_updater.py) | Fuldautomatisk CLI til teknikernes **Ventoy boot-USB**: auto-detektering af USB, parallel upstream-versionskontrol, SHA-256 verifikation, genoptagelig download og ikke-destruktiv bootloader-opdatering (kun Python stdlib) |
 | [`nas_wol_health_manager.py`](python/nas_wol_health_manager.py) | CLI-værktøj til Linux/OMV NAS-drift: Wake-on-LAN med SSH-venteloop, ZFS/DKMS/disk-sundhedstjek, verificeret live `fsarchiver` OS-backup, hypervisor backup-sync og sikker nedlukning |
+| [`cheatsheet_cli.py`](python/cheatsheet_cli.py) | Terminal-baseret Markdown-opslagsværk med farvet visning, sektion-/fuldtekstsøgning og SHA-256 + mtime SSH/SCP-synkronisering på tværs af enheder (kun Python stdlib) |
 | [`log_analyzer_and_monitor.py`](python/log_analyzer_and_monitor.py) | Endpoint HTTP-overvågning (statuskode & svartid i ms) samt automatisk log-parser til `ERROR`/`WARNING`/`CRITICAL` statistik og eksport |
 
 ---
@@ -54,13 +55,15 @@ En praktisk portefølje af **PowerShell**, **Python**, **Bash**, **Docker Compos
 | [`silverblue_stack_update.sh`](bash/silverblue_stack_update.sh) | Samlet opdateringsscript til Fedora Silverblue (`rpm-ostree`), Flatpak-apps og Toolbox-containere (virker både på værten og inde fra containere) |
 | [`system_health_check.sh`](bash/system_health_check.sh) | Hurtigt sundhedstjek af Linux-servere: RAM, diskplads, ZFS pool-status, Docker-containere og netværksforbindelse |
 | [`esphome_ha_backup.sh`](bash/esphome_ha_backup.sh) | Komprimeret `.tar.gz`-backup af Home Assistant & ESPHome-konfigurationer med automatisk retention-rotation |
+| [`cheat_sh.sh`](bash/cheat_sh.sh) | Hurtig terminal-wrapper til `https://cheat.sh` for øjeblikkelige CLI-eksempler i terminalen |
 
 ---
 
-### 🔐 4. Sikkerhed, Netværk & Docker (`/security`, `/opnsense`, `/docker`)
+### 🔐 4. Dokumentation, Sikkerhed, Netværk & Docker (`/docs`, `/security`, `/opnsense`, `/docker`)
 
 | Fil | Formål |
 | :--- | :--- |
+| [`docs/linux_sysadmin_cheatsheet.md`](docs/linux_sysadmin_cheatsheet.md) | Komplet CLI-opslagsværk til Proxmox VE 8, Docker/Compose, Systemd/Timers, Fedora Silverblue/Toolbox, Borg Backup og YubiKey/SSH — klar til søgning med `cheatsheet_cli.py` |
 | [`security/yubikey_fido2_ssh_hardening.md`](security/yubikey_fido2_ssh_hardening.md) | Zero-Trust praksisguide: FIDO2 Resident SSH-nøgler (`ed25519-sk`), OpenSSH-hærdning, Fail2Ban, OPNsense WAN/Tailscale *Least Privilege* og 3-2-1 backup |
 | [`opnsense/opnsense_ha_tailscale_doh_setup.md`](opnsense/opnsense_ha_tailscale_doh_setup.md) | Teknisk dokumentation for OPNsense DoH/DoT krypteret DNS, Tailscale Subnet Router & Exit Node, ESPHome Noise API Encryption og Borg Backup CLI |
 | [`docker/docker-compose.homelab.yml`](docker/docker-compose.homelab.yml) | Eksempel på containeriseret homelab-stack (Samba fildeling via miljøvariabler + WireGuard VPN) |
@@ -92,6 +95,9 @@ python3 ./python/ventoy_usb_updater.py --check
 
 # NAS Wake-on-LAN & sundhedstjek (konfigureres via miljøvariabler)
 NAS_IP=192.168.1.200 NAS_MAC=00:11:22:33:44:55 python3 ./python/nas_wol_health_manager.py status
+
+# Søg direkte i CLI-opslagsværket i terminalen (f.eks. Proxmox, Docker eller Systemd)
+CHEATSHEET_FILE=./docs/linux_sysadmin_cheatsheet.md python3 ./python/cheatsheet_cli.py docker
 ```
 
 ---
