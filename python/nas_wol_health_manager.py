@@ -4,10 +4,10 @@ nas_wol_health_manager.py — CLI-værktøj til Wake-on-LAN, sundhedstjek, OS-ba
 Kræver kun Python 3 standardbiblioteket + ssh/rsync.
 
 Konfiguration via miljøvariabler (eller standardværdier):
-  NAS_IP          IP-adresse på NAS (default: 192.168.1.200)
+  NAS_IP          IP-adresse på NAS (default: 192.0.2.50 — RFC 5737 eksempel-IP)
   NAS_USER        SSH-bruger (default: root)
   NAS_MAC         MAC-adresse til Wake-on-LAN (default: 00:11:22:33:44:55)
-  BROADCAST_IP    Subnet broadcast-adresse (default: 192.168.1.255)
+  BROADCAST_IP    Subnet broadcast-adresse (default: 192.0.2.255)
   NAS_NIC         Netværksinterface til WoL-tjek (default: eth0)
   NAS_OS_DISK     OS-disk til partitionstabel/MBR-backup (default: /dev/sda)
   NAS_OS_PART     OS-partition til fsarchiver (default: /dev/sda1)
@@ -23,10 +23,10 @@ import subprocess
 import sys
 import time
 
-NAS_IP = os.environ.get("NAS_IP", "192.168.1.200")
+NAS_IP = os.environ.get("NAS_IP", "192.0.2.50")
 NAS_USER = os.environ.get("NAS_USER", "root")
 NAS_MAC = os.environ.get("NAS_MAC", "00:11:22:33:44:55")
-BROADCAST_IP = os.environ.get("BROADCAST_IP", "192.168.1.255")
+BROADCAST_IP = os.environ.get("BROADCAST_IP", "192.0.2.255")
 WOL_PORT = int(os.environ.get("WOL_PORT", "9"))
 NAS_NIC = os.environ.get("NAS_NIC", "eth0")
 NAS_OS_DISK = os.environ.get("NAS_OS_DISK", "/dev/sda")

@@ -102,8 +102,8 @@ sudo ./bash/ssh_security_audit.sh
 # Tjek Ventoy USB & Linux ISO-images (dry-run)
 python3 ./python/ventoy_usb_updater.py --check
 
-# NAS Wake-on-LAN & sundhedstjek (konfigureres via miljøvariabler)
-NAS_IP=192.168.1.200 NAS_MAC=00:11:22:33:44:55 python3 ./python/nas_wol_health_manager.py status
+# NAS Wake-on-LAN & sundhedstjek (konfigureres via miljøvariabler — RFC 5737 eksempel-IP)
+NAS_IP=192.0.2.50 NAS_MAC=00:11:22:33:44:55 python3 ./python/nas_wol_health_manager.py status
 
 # Søg direkte i CLI-opslagsværket i terminalen (f.eks. Proxmox, Docker eller Systemd)
 CHEATSHEET_FILE=./docs/linux_sysadmin_cheatsheet.md python3 ./python/cheatsheet_cli.py docker
